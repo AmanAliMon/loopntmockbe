@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SBIMS Products API Test</title>
+</head>
+<body>
+    <h2>Products API Test</h2>
+    <button onclick="testAPI()">Test Products API</button>
+    <pre id="result">Waiting...</pre>
+
+    <script>
+        async function testAPI() {
+            const output = document.getElementById("result");
+            output.textContent = "Requesting products...";
+
+            try {
+                const response = await fetch(
+                    "http://localhost:5000/api/v1/products?limit=10",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                output.textContent =
+                    "SUCCESS: Browser received response\n\n" +
+                    "Status: " + response.status + "\n\n" +
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                output.textContent =
+                    "FAILED\n" + error.name + ": " + error.message;
+
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
+ 
